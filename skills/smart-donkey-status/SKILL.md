@@ -1,8 +1,11 @@
 ---
 name: smart-donkey-status
-description: Show current Smart Donkey workflow status — plan phases, progress, brain file stats, and any blockers. Quick dashboard view.
+description: "Show current Smart Donkey workflow status: plan phases, progress, brain file stats, and any blockers."
 user-invocable: true
-allowed-tools: "Read, Bash, Glob"
+allowed-tools:
+  - Read
+  - Bash
+  - Glob
 ---
 
 # Smart Donkey Status

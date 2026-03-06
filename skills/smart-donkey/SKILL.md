@@ -1,9 +1,18 @@
 ---
 name: smart-donkey
-description: |
-  All-in-one autonomous development workflow: requirements gathering, file-based planning, iterative execution, and self-learning distillation. Use when starting any feature, bug fix, or multi-step task. Combines requirement analysis, task planning, iterative dev loops, and post-session knowledge distillation into a single unified workflow. Triggers on: "build", "implement", "develop", "create feature", "fix bug", or any multi-step coding task.
+description: "All-in-one autonomous development workflow: requirements gathering, file-based planning, iterative execution, and self-learning distillation. Use when starting any feature, bug fix, or multi-step task."
 user-invocable: true
-allowed-tools: "Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, AskUserQuestion, Agent"
+allowed-tools:
+  - Read
+  - Write
+  - Edit
+  - Bash
+  - Glob
+  - Grep
+  - WebFetch
+  - WebSearch
+  - AskUserQuestion
+  - Agent
 ---
 
 # Smart Donkey - Autonomous Development Workflow

@@ -1,8 +1,14 @@
 ---
 name: smart-donkey-learn
-description: Trigger Smart Donkey's learning phase — distill insights from the current session into smart-donkey-brain.md. Use at session end or after completing a significant task.
+description: "Trigger Smart Donkey's learning phase: distill insights from the current session into smart-donkey-brain.md."
 user-invocable: true
-allowed-tools: "Read, Write, Edit, Bash, Glob, Grep"
+allowed-tools:
+  - Read
+  - Write
+  - Edit
+  - Bash
+  - Glob
+  - Grep
 ---
 
 # Smart Donkey Learn
