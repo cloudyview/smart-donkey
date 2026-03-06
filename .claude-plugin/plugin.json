@@ -1,0 +1,11 @@
+{
+  "name": "smart-donkey",
+  "version": "1.0.0",
+  "description": "All-in-one autonomous development workflow with self-learning capability for Claude Code",
+  "homepage": "https://github.com/anthropics/smart-donkey",
+  "skills": [
+    "skills/smart-donkey",
+    "skills/smart-donkey-status",
+    "skills/smart-donkey-learn"
+  ]
+}

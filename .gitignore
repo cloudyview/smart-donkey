@@ -1,0 +1,17 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Runtime files (these are created in user projects, not in the skill repo)
+# Note: templates/ versions ARE tracked; only root-level runtime files are ignored
+/task_plan.md
+/findings.md
+/progress.md
+/smart-donkey-brain.md
+
+# Node
+node_modules/
