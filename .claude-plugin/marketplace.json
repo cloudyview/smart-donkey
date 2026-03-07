@@ -1,0 +1,15 @@
+{
+  "name": "smart-donkey",
+  "owner": {
+    "name": "cloudyview",
+    "url": "https://github.com/cloudyview"
+  },
+  "plugins": [
+    {
+      "name": "smart-donkey",
+      "source": "./",
+      "description": "All-in-one autonomous development workflow with self-learning capability for Claude Code",
+      "version": "1.0.0"
+    }
+  ]
+}

@@ -30,11 +30,14 @@ Smart Donkey fixes all four. It's a donkey that carries your project load step b
 
 ## Installation
 
-### Via Claude Code Plugin Marketplace (Recommended)
+### Via Claude Code Plugin System (Recommended)
 
 ```bash
-# In Claude Code, add the plugin:
-claude plugins add smart-donkey
+# Step 1: Add the repository as a marketplace
+claude plugin marketplace add cloudyview/smart-donkey
+
+# Step 2: Install the plugin
+claude plugin install smart-donkey
 ```
 
 ### Manual Installation
@@ -186,10 +189,14 @@ Smart Donkey 一次性解决这四个问题。
 
 ## 安装
 
-### 通过 Claude Code 插件市场安装（推荐）
+### 通过 Claude Code 插件系统安装（推荐）
 
 ```bash
-claude plugins add smart-donkey
+# 第一步：添加仓库为 marketplace
+claude plugin marketplace add cloudyview/smart-donkey
+
+# 第二步：安装插件
+claude plugin install smart-donkey
 ```
 
 ### 手动安装

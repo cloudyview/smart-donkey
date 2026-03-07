@@ -2,7 +2,21 @@
   "name": "smart-donkey",
   "version": "1.0.0",
   "description": "All-in-one autonomous development workflow with self-learning capability for Claude Code",
-  "homepage": "https://github.com/anthropics/smart-donkey",
+  "author": {
+    "name": "cloudyview",
+    "url": "https://github.com/cloudyview"
+  },
+  "homepage": "https://github.com/cloudyview/smart-donkey",
+  "repository": "https://github.com/cloudyview/smart-donkey",
+  "license": "MIT",
+  "keywords": [
+    "workflow",
+    "planning",
+    "self-learning",
+    "autonomous",
+    "development",
+    "agent-skills"
+  ],
   "skills": [
     "skills/smart-donkey",
     "skills/smart-donkey-status",
