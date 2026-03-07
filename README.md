@@ -42,14 +42,24 @@ claude plugin install smart-donkey
 
 ### Manual Installation
 
-Clone to your Claude Code skills directory:
+Copy the skill directories into your Claude Code skills directory:
 
 ```bash
+# Clone the repo first
+git clone https://github.com/cloudyview/smart-donkey.git /tmp/smart-donkey
+
 # Global (all projects)
-git clone https://github.com/cloudyview/smart-donkey.git ~/.claude/skills/smart-donkey
+cp -r /tmp/smart-donkey/skills/* ~/.claude/skills/
 
 # Or project-local
-git clone https://github.com/cloudyview/smart-donkey.git .claude/skills/smart-donkey
+cp -r /tmp/smart-donkey/skills/* .claude/skills/
+```
+
+This creates the correct structure Claude Code expects:
+```
+~/.claude/skills/smart-donkey/SKILL.md
+~/.claude/skills/smart-donkey-status/SKILL.md
+~/.claude/skills/smart-donkey-learn/SKILL.md
 ```
 
 ## Usage
@@ -201,12 +211,24 @@ claude plugin install smart-donkey
 
 ### 手动安装
 
+将 skill 目录复制到 Claude Code 的 skills 目录：
+
 ```bash
+# 先克隆仓库
+git clone https://github.com/cloudyview/smart-donkey.git /tmp/smart-donkey
+
 # 全局安装（所有项目可用）
-git clone https://github.com/cloudyview/smart-donkey.git ~/.claude/skills/smart-donkey
+cp -r /tmp/smart-donkey/skills/* ~/.claude/skills/
 
 # 或项目级安装
-git clone https://github.com/cloudyview/smart-donkey.git .claude/skills/smart-donkey
+cp -r /tmp/smart-donkey/skills/* .claude/skills/
+```
+
+这会创建 Claude Code 要求的正确结构：
+```
+~/.claude/skills/smart-donkey/SKILL.md
+~/.claude/skills/smart-donkey-status/SKILL.md
+~/.claude/skills/smart-donkey-learn/SKILL.md
 ```
 
 ## 使用方法
