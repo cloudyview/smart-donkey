@@ -46,9 +46,11 @@ If previous planning files exist with incomplete work, ask the user:
 The workflow has 5 phases. You MUST follow them in order, but phases can be quick if the task is simple.
 
 ```
-Phase 1: UNDERSTAND  -->  Phase 2: PLAN  -->  Phase 3: EXECUTE  -->  Phase 4: VERIFY  -->  Phase 5: LEARN
-   (Requirements)        (Task Plan)        (Ralph Loop)          (Test & Fix)        (Distill & Save)
+Phase 1: UNDERSTAND  -->  Phase 2: PLAN  -->  Phase 3: EXECUTE + AUDIT  -->  Phase 4: VERIFY  -->  Phase 5: LEARN
+   (Requirements)        (Task Plan)        (Implement → Audit Loop)     (Global Audit)      (Distill & Save)
 ```
+
+Phase 3 contains per-phase audit gates; Phase 4 is global cross-phase audit.
 
 ---
 
@@ -160,7 +162,7 @@ This prevents information loss as context grows.
 
 ## Phase 3: EXECUTE (Iterative Development Loop)
 
-**Goal:** Implement the plan, one phase at a time, self-correcting as you go.
+**Goal:** Implement the plan, one phase at a time, with mandatory audit before marking anything complete.
 
 ### The Execution Loop
 
@@ -168,25 +170,80 @@ This prevents information loss as context grows.
 for each phase in task_plan:
     1. Re-read task_plan.md (refresh goals in attention)
     2. Implement the phase
-    3. Verify: does it build? do tests pass?
-    4. If error:
+    3. Build check: does it compile? do tests pass?
+    4. If build error:
        - Attempt 1: Diagnose & fix
        - Attempt 2: Try alternative approach
        - Attempt 3: Broader rethink, search for solutions
        - After 3 failures: Ask the user for guidance
-    5. Update task_plan.md: mark phase complete
-    6. Update progress.md: log what you did
-    7. Move to next phase
+    5. *** AUDIT *** (see below — MANDATORY before marking complete)
+    6. If audit fails: fix issues, re-audit
+    7. Update task_plan.md: mark phase complete (ONLY after audit passes)
+    8. Update progress.md: log what you did + audit results
+    9. Move to next phase
+```
+
+### The AUDIT Step (Mandatory Per-Phase Gate)
+
+**Every phase MUST pass all 5 audit checks before it can be marked complete.**
+This prevents the "wrote code but never connected it" pattern.
+
+Run these checks using Grep, Glob, and Read tools — not just mental review:
+
+#### 1. Wiring Check (接入验证)
+> "Is the new code actually called?"
+- **Action:** `grep` for every new function/class/export you created
+- **Pass criteria:** Each has at least one call site outside its own file
+- **Catches:** Dead code like `projectFS` (491 lines, zero references)
+
+#### 2. End-to-End Check (端到端验证)
+> "Does data flow from entry point to final destination?"
+- **Action:** Trace the complete path: UI action → hook → service → API → backend → storage
+- **Pass criteria:** No broken links, no stubs returning fake data
+- **Catches:** Video upload stub returning fake ref while blob is never saved
+
+#### 3. Consistency Check (一致性验证)
+> "Are ALL similar call sites updated, not just some?"
+- **Action:** `grep` for the old pattern you're replacing — should return 0 results
+- **Pass criteria:** Zero remaining instances of the old pattern (or documented exceptions)
+- **Catches:** Migration that only moves half the data
+
+#### 4. Regression Check (回归验证)
+> "Does existing functionality still work?"
+- **Action:** Run build (`tsc --noEmit` or project-specific), run tests if they exist
+- **Pass criteria:** 0 compile errors, all tests green
+- **Catches:** Breaking changes to existing callers
+
+#### 5. Cleanup Check (清理验证)
+> "Is replaced/deprecated code removed?"
+- **Action:** Check that old code paths, unused imports, and dead files are cleaned up
+- **Pass criteria:** No orphaned code left behind
+- **Catches:** Accumulation of dead code across migrations
+
+### Audit Output Format
+
+Log audit results in `progress.md` after each phase:
+
+```markdown
+### Audit: Phase [N] — [Phase Name]
+| Check | Status | Detail |
+|-------|--------|--------|
+| Wiring | ✅/❌ | [what was checked] |
+| End-to-End | ✅/❌ | [path traced] |
+| Consistency | ✅/❌ | [old pattern grep result] |
+| Regression | ✅/❌ | [build/test result] |
+| Cleanup | ✅/❌ | [what was removed] |
 ```
 
 ### Execution Rules:
 
 1. **One phase at a time.** Don't jump ahead.
 2. **Build after each change.** Catch errors early.
-3. **Never repeat failures.** If action X failed, next action != X. Mutate approach.
-4. **Log ALL errors** to task_plan.md Errors table. This builds knowledge.
-5. **Read before decide.** Before major decisions, re-read the plan.
-6. **Commit at milestones.** After each significant phase, suggest a commit to the user.
+3. **Audit before marking complete.** No exceptions. "It compiles" ≠ "it works".
+4. **Never repeat failures.** If action X failed, next action != X. Mutate approach.
+5. **Log ALL errors** to task_plan.md Errors table. This builds knowledge.
+6. **Read before decide.** Before major decisions, re-read the plan.
+7. **Commit at milestones.** After each significant phase, suggest a commit to the user.
 
 ### When Stuck:
 
@@ -200,21 +257,38 @@ if stuck_for > 3_attempts:
 
 ---
 
-## Phase 4: VERIFY (Test & Validate)
+## Phase 4: VERIFY (Global Audit & Validation)
 
-**Goal:** Ensure everything works before declaring done.
+**Goal:** Cross-phase verification — ensure the ENTIRE task is complete and coherent, not just individual phases.
 
-### Verification Checklist:
-1. **Build passes** — `turbo build` or equivalent, 0 errors
-2. **Tests pass** — All existing tests still green, no regressions
-3. **New tests** — If you added functionality, did you add tests?
-4. **Manual check** — Does the output make sense? Read the generated code.
-5. **Plan complete** — All phases in task_plan.md marked complete
+Phase 3 audits each phase in isolation. Phase 4 audits the whole picture.
+
+### Global Verification Checklist:
+
+#### 4.1 Build & Test
+1. **Full build passes** — `tsc --noEmit` (or project equivalent), 0 errors
+2. **All tests pass** — No regressions
+3. **New tests added** — If functionality was added, tests should cover it
+
+#### 4.2 Cross-Phase Consistency Audit
+4. **Feature completeness** — Re-read the original task/requirements. Is anything missing?
+5. **Cross-phase wiring** — Do phases connect properly? (e.g., Phase 1 created types, Phase 2 uses them, Phase 3 persists them — is the full chain connected?)
+6. **No partial migrations** — If data/code was moved from A to B, is A fully decommissioned?
+
+#### 4.3 Code Quality Review
+7. **Read the diff** — `git diff` all changes. Does the code make sense as a whole?
+8. **No leftover TODOs/stubs** — Search for `TODO`, `FIXME`, `HACK`, `stub` in changed files
+9. **No debug artifacts** — Search for `console.log`, `debugger`, test data left in code
+
+#### 4.4 Plan Reconciliation
+10. **Plan complete** — All phases in task_plan.md marked ✅
+11. **No orphaned findings** — Anything discovered in findings.md that wasn't addressed?
+12. **Progress log current** — progress.md reflects final state
 
 ### If verification fails:
-- Log the failure in progress.md
+- Log the failure in progress.md with specific details
 - Fix the issue (back to Phase 3 for that specific item)
-- Re-verify
+- Re-run the failed verification checks (not the entire checklist)
 
 ---
 
@@ -322,3 +396,8 @@ If you detect you're in a new session with existing planning files:
 | Ignore existing code patterns | Read before write |
 | Create planning files for one-liners | Use judgment on task size |
 | Save session-specific details to brain | Only save reusable lessons |
+| Mark phase complete without auditing | Run all 5 audit checks first |
+| Assume "it compiles" means "it works" | Trace end-to-end data flow |
+| Migrate only half the call sites | Grep for old pattern, ensure 0 remaining |
+| Leave dead code after refactoring | Cleanup check: remove replaced code |
+| Write code that nothing calls | Wiring check: grep for callers |
