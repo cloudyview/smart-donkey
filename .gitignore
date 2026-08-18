@@ -15,3 +15,13 @@ Thumbs.db
 
 # Node
 node_modules/
+
+# AutoSync 收口批次自动追加
+.venv/
+venv/
+__pycache__/
+dist/
+build/
+.next/
+.nuxt/
+*.log
